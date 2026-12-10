@@ -2,7 +2,7 @@
 
 `baton-panther` is a connector for Panther built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the Panther API to sync data about users and roles.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
 # Getting Started
 
@@ -26,14 +26,13 @@ baton resources
 ## docker
 
 ```
-docker run --rm -v $(pwd):/out -e BATON_TOKEN=pantherApiToken BATON_URL=pantherApiUrl ghcr.io/conductorone/baton-panther:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
+docker run --rm -v $(pwd):/out -e BATON_TOKEN=pantherApiToken BATON_URL=pantherApiUrl public.ecr.aws/conductorone/baton-panther:latest -f "/out/sync.c1z"
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-panther/cmd/baton-panther@main
 
 BATON_TOKEN=pantherApiToken BATON_URL=pantherApiUrl
